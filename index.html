@@ -26,7 +26,9 @@
       --glass-shadow: 0 8px 32px 0 rgba(255, 77, 109, 0.2);
     }
 
-    * {
+    *,
+    *::before,
+    *::after {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
@@ -39,7 +41,6 @@
       height: 100%;
       font-family: 'Poppins', sans-serif;
       overflow: hidden;
-      /* Hide scrollbars for app-like feel */
       background-color: #000;
       color: var(--text-dark);
     }
@@ -58,7 +59,6 @@
 
     #fx-canvas {
       z-index: 10;
-      /* Above background, below some UI */
     }
 
     /* === SECTION MANAGEMENT === */
@@ -101,7 +101,6 @@
       color: #fff;
     }
 
-    /* Dark for fireworks */
     .bg-gradient-4 {
       background: linear-gradient(to right, #ffecd2 0%, #fcb69f 100%);
     }
@@ -196,7 +195,7 @@
 
     /* === SECTION 1: HERO === */
     #typing-text {
-      font-size: 3.5rem;
+      font-size: 3rem;
       min-height: 80px;
       color: var(--primary);
       text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
@@ -309,7 +308,6 @@
       transition: all 0.3s ease;
     }
 
-    /* Vertical Ribbon */
     .gift-box::before {
       content: '';
       position: absolute;
@@ -322,7 +320,6 @@
       box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
     }
 
-    /* Horizontal Ribbon */
     .gift-box::after {
       content: '';
       position: absolute;
@@ -360,14 +357,13 @@
       background: linear-gradient(to right, #ffd700, #ffec8b);
     }
 
-    /* The Bow */
     .bow {
       position: absolute;
       top: -30px;
       left: 50%;
       transform: translateX(-50%);
-      width: 80px;
-      height: 40px;
+      width: 30px;
+      height: 30px;
     }
 
     .bow::before,
@@ -407,12 +403,13 @@
       bottom: 60px;
       left: 50%;
       transform: translateX(-50%) scale(0);
-      width: 300px;
+      width: 320px;
       text-align: center;
       font-family: 'Playfair Display', serif;
-      font-size: 2.2rem;
-      color: #ffd700;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5), 0 0 20px rgba(255, 215, 0, 0.6);
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #ffffff;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7), 0 0 20px rgba(255, 215, 0, 0.6);
       opacity: 0;
       transition: all 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.3s;
       z-index: 1;
@@ -426,14 +423,13 @@
 
     /* === SECTION 4: LOVE LETTER === */
     .paper-card {
-      background: #fffdf0;
       padding: 50px 40px;
       border-radius: 5px;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1), inset 0 0 50px rgba(0, 0, 0, 0.02);
       position: relative;
       max-width: 600px;
       width: 90%;
-      height: 540px;
+      min-height: 480px;
       transform: rotate(-2deg);
       transition: transform 0.3s ease;
     }
@@ -459,63 +455,74 @@
       flex-direction: row;
       align-items: center;
       justify-content: center;
-      gap: 40px;
-      width: 100%;
-      max-width: 1000px;
+      gap: 35px;
+      width: 95%;
+      max-width: 950px;
+      margin: 0 auto;
     }
 
     .gallery-text {
       flex: 1;
+      min-width: 0;
       text-align: left;
-      padding: 20px;
+      padding: 10px;
     }
 
     .gallery-grid {
-      flex: 2;
+      flex: 1.3;
+      min-width: 0;
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      width: 100%;
+      max-width: 440px;
     }
 
     .polaroid {
       background: #fff;
-      padding: 10px 10px 40px 10px;
+      padding: 10px 10px 34px 10px;
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
-      border-radius: 2px;
+      border-radius: 4px;
       transition: transform 0.4s ease, box-shadow 0.4s ease;
       cursor: pointer;
       position: relative;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
     }
 
     .polaroid:nth-child(even) {
-      transform: rotate(4deg);
+      transform: rotate(3deg);
     }
 
     .polaroid:nth-child(odd) {
-      transform: rotate(-3deg);
+      transform: rotate(-2deg);
     }
 
     .polaroid:hover {
-      transform: scale(1.08) rotate(0deg) !important;
+      transform: scale(1.06) rotate(0deg) !important;
       box-shadow: 0 15px 30px rgba(0, 0, 0, 0.25);
       z-index: 10;
     }
 
+    /* PERFECT SQUARE IMAGE BOX */
     .polaroid img {
       width: 100%;
-      height: 180px;
+      aspect-ratio: 1 / 1;
+      height: auto;
       object-fit: cover;
+      display: block;
       border-radius: 2px;
     }
 
     .polaroid::after {
       content: '❤️';
       position: absolute;
-      bottom: 10px;
+      bottom: 6px;
       left: 50%;
       transform: translateX(-50%);
-      font-size: 1.2rem;
-      opacity: 0.6;
+      font-size: 1.1rem;
+      opacity: 0.7;
     }
 
     /* Modal */
@@ -543,7 +550,7 @@
     .modal img {
       max-width: 90%;
       max-height: 80vh;
-      border: 10px solid #fff;
+      border: 8px solid #fff;
       border-radius: 4px;
       box-shadow: 0 0 30px rgba(255, 255, 255, 0.2);
       transform: scale(0.8);
@@ -570,14 +577,13 @@
 
     /* === SECTION 6: FINAL === */
     .final-text {
-      font-size: 4rem;
+      font-size: 3.5rem;
       font-family: 'Playfair Display', serif;
       color: #fff;
       text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
       margin-bottom: 40px;
       text-align: center;
     }
-
 
     /* === RESPONSIVE DESIGN === */
     @media (max-width: 768px) {
@@ -588,22 +594,28 @@
       .gallery-layout {
         flex-direction: column;
         text-align: center;
+        gap: 20px;
       }
 
       .gallery-text {
         text-align: center;
       }
 
+      .gallery-grid {
+        width: 85%;
+        max-width: 360px;
+      }
+
       .handwriting {
-        font-size: 1.6rem;
+        font-size: 1.3rem;
       }
 
       #typing-text {
-        font-size: 2.5rem;
+        font-size: 2.2rem;
       }
 
       .final-text {
-        font-size: 2.8rem;
+        font-size: 2.5rem;
       }
     }
 
@@ -614,7 +626,7 @@
       }
 
       .flip-card {
-        height: 100px;
+        height: 90px;
       }
 
       .glass-card {
@@ -623,10 +635,8 @@
 
       .gallery-grid {
         grid-template-columns: 1fr;
-      }
-
-      .polaroid img {
-        height: 220px;
+        width: 75%;
+        max-width: 260px;
       }
     }
   </style>
@@ -636,10 +646,7 @@
 
   <!-- Background Audio -->
   <audio id="bg-music" loop>
-    <!-- Romantic royalty-free music link -->
-    <source
-      src="https://cdn.pixabay.com/download/audio/2022/02/10/audio_fc8625df5c.mp3?filename=romantic-piano-101134.mp3"
-      type="audio/mpeg">
+    <source src="./images/images1/WhatsApp Audio 2026-08-14 at 12.48.46 PM.mpeg" type="audio/mpeg">
   </audio>
 
   <!-- Canvas Backgrounds -->
@@ -657,11 +664,8 @@
 
   <!-- SECTION 2: WHY YOU'RE SPECIAL -->
   <section class="section bg-gradient-2" id="sec-2">
-    <h2 style="color: #fff; text-shadow: 1px 1px 5px rgba(0,0,0,0.2); margin-bottom: 30px; font-size: 2.5rem;">Why
-      You're Special</h2>
-    <div class="reasons-grid" id="card-grid">
-      <!-- Cards generated by JS -->
-    </div>
+    <h2 style="color: #fff; text-shadow: 1px 1px 5px rgba(0,0,0,0.2); margin-bottom: 30px; font-size: 2.5rem;">Why You're Special</h2>
+    <div class="reasons-grid" id="card-grid"></div>
     <button class="btn" id="btn-to-sec3" onclick="nextSection(3)">Reveal Surprise 🎁</button>
   </section>
 
@@ -672,7 +676,9 @@
       <div class="gift-lid">
         <div class="bow"></div>
       </div>
-      <div class="surprise-text">Happy Birthday Queen 🎂💖</div>
+      <div class="surprise-text">
+        "నా వలన నీకు దీర్ఘాయువు కలుగును నీవు జీవించు సంవత్సరములు అధికములగును."🎂💖
+      </div>
     </div>
     <button class="btn" id="btn-to-sec4" onclick="nextSection(4)"
       style="opacity: 0; pointer-events: none; transition: 1s ease;">Read My Letter 💌</button>
@@ -680,13 +686,13 @@
 
   <!-- SECTION 4: LOVE LETTER -->
   <section class="section bg-gradient-4" id="sec-4">
-    <div class="paper-card">
-      <h2 style="font-family: 'Dancing Script', cursive; color: var(--primary); font-size: 2.5rem;">My Love,</h2>
-      <p class="handwriting" style="text-align: left; color: #444;">
+    <div class="paper-card" style="background-image: url('./images/images1/Image.jpg'); background-size: cover; background-position: center;">
+      <h2 style="font-family: 'Dancing Script', cursive; color:#FF6C2F; font-size: 2.5rem;">My Love,</h2>
+      <p class="handwriting" style="text-align: left; color: #ffffff;">
         On your special day, I just want to say how much you mean to me.<br><br>
         You make every moment magical and every day beautiful. Your smile brightens up my darkest days.<br><br>
         I am so incredibly lucky to have you in my life.<br><br>
-        Happy Birthday my cutie. 💖
+        Happy Birthday My Cutie. 💖
       </p>
       <div style="text-align: right; margin-top: 20px;">
         <button class="btn" onclick="nextSection(5)">View Memories 📸</button>
@@ -698,45 +704,34 @@
   <section class="section bg-gradient-5" id="sec-5">
     <div class="gallery-layout">
       <div class="gallery-text">
-        <h2 style="font-size: 2.8rem; color: var(--primary);">Our Memories</h2>
-        <p style="text-align: left; color: #555; font-size: 1.2rem;">These moments with you are my greatest treasure.
-          Every picture tells a story of our beautiful journey.</p>
-        <button class="btn" onclick="nextSection(6)" style="margin-top: 30px;">One Last Thing...</button>
+        <h2 style="font-size: 2.5rem; color: var(--primary);">Our Memories</h2>
+        <p style="text-align: left; color: #555; font-size: 1.1rem; line-height: 1.6;">These moments with you are my greatest treasure. Every picture tells a story of our beautiful journey.</p>
+        <button class="btn" onclick="nextSection(6)" style="margin-top: 20px;">One Last Thing...</button>
       </div>
       <div class="gallery-grid">
-        <div class="polaroid"
-          onclick="openModal('./images/Snapchat-1490882294.jpg')">
-          <img
-            src="./images/images1/Snapchat-1490882294.jpg"
-            alt="Memory 1">
+        <div class="polaroid" onclick="openModal('./images/images1/Snapchat-1490882294.jpg')">
+          <img src="./images/images1/Snapchat-1490882294.jpg" alt="Memory 1">
         </div>
 
-        <div class="polaroid"
-          onclick="openModal('./images/Snapchat-248441732.jpg')">
-          <img
-            src="./images/images1/Snapchat-248441732.jpg"
-            alt="Memory 2">
+        <div class="polaroid" onclick="openModal('./images/images1/last pic.jpg')">
+          <img src="./images/images1/last pic.jpg" alt="Memory 2">
         </div>
-        <div class="polaroid"
-          onclick="openModal('./images/Snapchat-1936129006.jpg')">
-          <img
-            src="./images/images1/Snapchat-1936129006.jpg"
-            alt="Memory 3">
+
+        <div class="polaroid" onclick="openModal('./images/images1/bg.jpg')">
+          <img src="./images/images1/bg.jpg" alt="Memory 3">
         </div>
-        <div class="polaroid"
-          onclick="openModal('./images/Snapchat-990617001.jpg')">
-          <img
-            src="./images/images1/Snapchat-990617001.jpg"
-            alt="Memory 4">
+
+        <div class="polaroid" onclick="openModal('./images/images1/Snapchat-990617001.jpg')">
+          <img src="./images/images1/Snapchat-990617001.jpg" alt="Memory 4">
         </div>
       </div>
     </div>
   </section>
 
   <!-- SECTION 6: FINAL -->
-  <section class="section bg-gradient-6" id="sec-6">
+  <section class="section" id="sec-6">
     <div class="final-text" id="final-type-text"></div>
-    <button class="btn" onclick="location.reload()" style="margin-top: 50px;">Replay 🔄</button>
+    <button class="btn" onclick="location.reload()" style="margin-bottom: 30px; color: white;">Replay</button>
   </section>
 
   <!-- IMAGE MODAL -->
@@ -749,10 +744,10 @@
     /* === GLOBAL STATE === */
     let currentSection = 1;
     const bgMusic = document.getElementById('bg-music');
-    bgMusic.volume = 0.3; // Soft volume
+    bgMusic.volume = 0.3;
 
     /* === TYPING ANIMATION === */
-    const heroText = "Happy Birthday Cuite💖";
+    const heroText = "Wish You a Many More Happy Returns of The Day Keerthana💖";
     const heroEl = document.getElementById('typing-text');
     let i = 0;
 
@@ -760,11 +755,10 @@
       if (i < heroText.length) {
         heroEl.innerHTML += heroText.charAt(i);
         i++;
-        setTimeout(typeWriter, 150);
+        setTimeout(typeWriter, 120);
       }
     }
 
-    // Start typing on load
     window.onload = () => {
       setTimeout(typeWriter, 500);
       initHearts();
@@ -773,7 +767,6 @@
 
     /* === SECTION NAVIGATION === */
     function startJourney() {
-      // Play music on first interaction (browser requirement)
       bgMusic.play().catch(e => console.log("Audio play blocked until further interaction."));
       nextSection(2);
     }
@@ -783,12 +776,11 @@
       currentSection = num;
       document.getElementById(`sec-${currentSection}`).classList.add('active');
 
-      // Trigger specific section behaviors
       if (num === 6) {
         setTimeout(typeFinalText, 1000);
-        activeEffect = 'rain'; // change canvas effect
+        activeEffect = 'rain';
       } else if (num === 3) {
-        activeEffect = 'none'; // clear hearts for fireworks later
+        activeEffect = 'none';
       } else {
         activeEffect = 'hearts';
       }
@@ -810,15 +802,15 @@
     let flippedCount = 0;
     const grid = document.getElementById('card-grid');
 
-    reasons.forEach((reason, index) => {
+    reasons.forEach((reason) => {
       const card = document.createElement('div');
       card.className = 'flip-card';
       card.innerHTML = `
-                <div class="flip-card-inner">
-                    <div class="flip-card-front">?</div>
-                    <div class="flip-card-back">${reason}</div>
-                </div>
-            `;
+        <div class="flip-card-inner">
+          <div class="flip-card-front">?</div>
+          <div class="flip-card-back">${reason}</div>
+        </div>
+      `;
       card.onclick = function () {
         if (!this.classList.contains('flipped')) {
           this.classList.add('flipped');
@@ -832,15 +824,14 @@
       grid.appendChild(card);
     });
 
-    // Small floating hearts on card click
     function createLittleHearts(element) {
       const rect = element.getBoundingClientRect();
-      for (let i = 0; i < 3; i++) {
+      for (let j = 0; j < 3; j++) {
         const heart = document.createElement('div');
         heart.innerHTML = '❤️';
         heart.style.position = 'fixed';
         heart.style.left = (rect.left + rect.width / 2) + 'px';
-        heart.style.top = (rect.top + rect.width / 2) + 'px';
+        heart.style.top = (rect.top + rect.height / 2) + 'px';
         heart.style.fontSize = '24px';
         heart.style.pointerEvents = 'none';
         heart.style.zIndex = '100';
@@ -863,11 +854,9 @@
       giftOpened = true;
       document.getElementById('gift-box').classList.add('opened');
 
-      // Trigger Fireworks & Confetti
       fireworksActive = true;
       triggerConfetti();
 
-      // Show next button
       setTimeout(() => {
         const btn = document.getElementById('btn-to-sec4');
         btn.style.opacity = '1';
@@ -918,13 +907,12 @@
     window.addEventListener('resize', resize);
     resize();
 
-    let activeEffect = 'hearts'; // 'hearts', 'none', 'rain'
+    let activeEffect = 'hearts';
     let fireworksActive = false;
 
-    // --- Floating Hearts ---
     const hearts = [];
     function initHearts() {
-      for (let i = 0; i < 30; i++) {
+      for (let k = 0; k < 30; k++) {
         hearts.push({
           x: Math.random() * width,
           y: Math.random() * height,
@@ -949,14 +937,13 @@
       ctx.restore();
     }
 
-    // --- Confetti ---
     const confettis = [];
     const colors = ['#ff4d6d', '#ffd700', '#fff', '#ffb3c6', '#00f5d4'];
     function triggerConfetti() {
-      for (let i = 0; i < 150; i++) {
+      for (let k = 0; k < 150; k++) {
         confettis.push({
           x: width / 2,
-          y: height - 200, // starting near box
+          y: height - 200,
           vx: (Math.random() - 0.5) * 20,
           vy: (Math.random() - 1) * 20 - 5,
           size: Math.random() * 10 + 5,
@@ -967,10 +954,9 @@
       }
     }
 
-    // --- Fireworks ---
     const fireworkParticles = [];
     function createFireworkExplosion(x, y) {
-      for (let i = 0; i < 50; i++) {
+      for (let k = 0; k < 50; k++) {
         const angle = Math.random() * Math.PI * 2;
         const speed = Math.random() * 5 + 2;
         fireworkParticles.push({
@@ -985,9 +971,7 @@
       }
     }
 
-    // --- Main Render Loop ---
     function animate() {
-      // Background Layer
       bgCtx.clearRect(0, 0, width, height);
 
       if (activeEffect === 'hearts') {
@@ -1002,7 +986,7 @@
         });
       } else if (activeEffect === 'rain') {
         hearts.forEach(h => {
-          h.y += h.speedY * 3; // fast down
+          h.y += h.speedY * 3;
           if (h.y > height + 50) {
             h.y = -50;
             h.x = Math.random() * width;
@@ -1011,15 +995,14 @@
         });
       }
 
-      // FX Layer (Confetti & Fireworks)
       fxCtx.clearRect(0, 0, width, height);
 
       if (confettis.length > 0) {
-        for (let i = confettis.length - 1; i >= 0; i--) {
-          let c = confettis[i];
+        for (let idx = confettis.length - 1; idx >= 0; idx--) {
+          let c = confettis[idx];
           c.x += c.vx;
           c.y += c.vy;
-          c.vy += 0.5; // gravity
+          c.vy += 0.5;
           c.rot += c.rotSpeed;
 
           fxCtx.save();
@@ -1029,7 +1012,7 @@
           fxCtx.fillRect(-c.size / 2, -c.size / 2, c.size, c.size);
           fxCtx.restore();
 
-          if (c.y > height) confettis.splice(i, 1);
+          if (c.y > height) confettis.splice(idx, 1);
         }
       }
 
@@ -1038,11 +1021,11 @@
           createFireworkExplosion(Math.random() * width, Math.random() * height / 2);
         }
 
-        for (let i = fireworkParticles.length - 1; i >= 0; i--) {
-          let p = fireworkParticles[i];
+        for (let idx = fireworkParticles.length - 1; idx >= 0; idx--) {
+          let p = fireworkParticles[idx];
           p.x += p.vx;
           p.y += p.vy;
-          p.vy += 0.05; // gravity
+          p.vy += 0.05;
           p.life -= p.decay;
 
           fxCtx.globalAlpha = Math.max(0, p.life);
@@ -1052,13 +1035,12 @@
           fxCtx.fill();
           fxCtx.globalAlpha = 1;
 
-          if (p.life <= 0) fireworkParticles.splice(i, 1);
+          if (p.life <= 0) fireworkParticles.splice(idx, 1);
         }
       }
 
       requestAnimationFrame(animate);
     }
-
   </script>
 </body>
 
